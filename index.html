@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="Watch the seconds disappear in a blood-stained countdown to the first exam on January 11, 2027.">
+  <title>The First Exam — Deathwatch</title>
+  <link rel="icon" href="./assets/hourglass.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./countdown.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 5.5 8.5H2.7v7h2.8L11 20z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5.5 8.5H2.7v7h2.8L11 20zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 3.5V9H3.5M15 3.5V9h5.5M15 20.5V15h5.5M9 20.5V15H3.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M7.5 2.5v5m9-5v5m-13 3h17"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1.1-3.3 6.5z"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="brand"><img src="./assets/hourglass.svg" width="30" height="34" alt=""><span>Deathwatch</span></div>
+    <div class="controls">
+      <button id="audio" type="button" aria-label="Ambient sound" aria-pressed="false"><svg aria-hidden="true"><use href="#i-muted"/></svg><span>Sound off</span></button>
+      <button id="fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen" hidden><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+  </header>
+  <main class="feed" id="feed">
+    <div class="scene" aria-hidden="true"></div>
+    <canvas id="blood" aria-hidden="true"></canvas>
+    <div class="film" aria-hidden="true"></div>
+    <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="camera"><span class="signal" aria-hidden="true"></span> Live <span class="divider"></span> Cam 01</div>
+    <span class="feed-label">Exam hall</span>
+    <div class="subject">
+      <div class="kicker"><span></span><b id="kicker">Time remaining</b><span></span></div>
+      <h1>The First <em>Exam</em></h1>
+      <div class="clock" id="clock" role="timer" aria-live="off" aria-label="Time remaining">
+        <div class="unit"><div class="flap"><span data-unit="days">––</span></div><span class="unit-name">Days</span></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit"><div class="flap"><span data-unit="hours">––</span></div><span class="unit-name">Hours</span></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit"><div class="flap"><span data-unit="minutes">––</span></div><span class="unit-name">Minutes</span></div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit"><div class="flap"><span data-unit="seconds">––</span></div><span class="unit-name">Seconds</span></div>
+      </div>
+      <div class="date-line">
+        <div class="date"><svg aria-hidden="true"><use href="#i-calendar"/></svg><time id="target" datetime="2027-01-11T00:00:00+05:00">Monday, 11 January 2027</time></div>
+        <span class="date-divider" aria-hidden="true"></span><span class="zone">00:00 Tashkent <span>(UTC+5)</span></span>
+      </div>
+      <noscript>Enable JavaScript to see the live countdown.</noscript>
+      <span class="sr-only" id="notice" role="status"></span>
+    </div>
+    <div class="feed-bottom" aria-hidden="true"><span class="ticks"></span><span class="cross">+</span><span class="ticks"></span></div>
+  </main>
+  <footer>
+    <div class="hint"><svg aria-hidden="true"><use href="#i-pointer"/></svg><span class="mouse-tip">Move to illuminate <i> / </i> Click to leave a stain</span><span class="touch-tip">Tap the hall to leave a stain</span></div>
+    <div class="local-clock"><span>Tashkent</span><time id="local-time">––:––:––</time></div>
+  </footer>
+</body>
+</html>
