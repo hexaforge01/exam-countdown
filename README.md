@@ -10,6 +10,6 @@ Open `index.html` directly, or run `python3 -m http.server` in this directory. A
 
 The `datetime` on the `#target` element in `index.html` sets the deadline. When changing the exam schedule, update the visible date, time and timezone labels to match.
 
-## Artwork and type
+## Fonts
 
-The exam hall in `assets/corridor.webp` was created with OpenAI ImageGen. Barlow Condensed and Cormorant Garamond are bundled under the SIL Open Font License. Their license files are in `assets/`.
+Barlow Condensed and Cormorant Garamond are bundled under the SIL Open Font License. Their license files are in `assets/`.
