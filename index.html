@@ -8,8 +8,8 @@
   <title>The First Exam — Deathwatch</title>
   <link rel="icon" href="./assets/hourglass.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./countdown.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./countdown.js?v=2" defer></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,6 +23,7 @@
   <header class="mast">
     <div class="brand"><img src="./assets/hourglass.svg" width="30" height="34" alt=""><span>Deathwatch</span></div>
     <div class="controls">
+      <audio id="ambience" src="./assets/exam-hall.mp3" loop preload="none"></audio>
       <button id="audio" type="button" aria-label="Ambient sound" aria-pressed="false"><svg aria-hidden="true"><use href="#i-muted"/></svg><span>Sound off</span></button>
       <button id="fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen" hidden><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>

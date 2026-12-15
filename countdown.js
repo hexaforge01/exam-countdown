@@ -141,45 +141,41 @@ motion.addEventListener("change", () => {
 });
 
 const sound = document.querySelector("#audio");
-const AudioEngine = window.AudioContext || window.webkitAudioContext;
-let ambience;
+const ambience = document.querySelector("#ambience");
 
-function updateSoundControl(on) {
+function updateSoundControl(on, label) {
   sound.setAttribute("aria-pressed", String(on));
-  sound.querySelector("span").textContent = on ? "Sound on" : "Sound off";
+  sound.querySelector("span").textContent = label;
   sound.querySelector("use").setAttribute("href", on ? "#i-sound" : "#i-muted");
 }
 
-sound.hidden = !AudioEngine;
+function soundFailed() {
+  updateSoundControl(false, "Retry sound");
+  notice.textContent = "The ambient sound could not play. Press the sound button to retry.";
+}
+
+ambience.addEventListener("playing", () => {
+  if (!ambience.paused) updateSoundControl(true, "Sound on");
+});
+ambience.addEventListener("pause", () => {
+  if (ambience.paused && !ambience.error) updateSoundControl(false, "Sound off");
+});
+ambience.addEventListener("waiting", () => {
+  if (!ambience.paused) updateSoundControl(false, "Loading…");
+});
+ambience.addEventListener("error", soundFailed);
+
 sound.addEventListener("click", async () => {
-  sound.disabled = true;
+  if (!ambience.paused && !ambience.error) {
+    ambience.pause();
+    return;
+  }
+  if (ambience.error) ambience.load();
+  updateSoundControl(false, "Loading…");
   try {
-    if (ambience) {
-      await ambience.close();
-      ambience = null;
-    } else {
-      ambience = new AudioEngine();
-      await ambience.resume();
-      const master = ambience.createGain();
-      master.gain.setValueAtTime(0, ambience.currentTime);
-      master.gain.linearRampToValueAtTime(.038, ambience.currentTime + .9);
-      master.connect(ambience.destination);
-      for (const hz of [55, 55.7, 82.4]) {
-        const tone = ambience.createOscillator();
-        tone.type = "sine";
-        tone.frequency.value = hz;
-        tone.connect(master);
-        tone.start();
-      }
-    }
-    updateSoundControl(Boolean(ambience));
-  } catch {
-    if (ambience && ambience.state !== "closed") await ambience.close().catch(() => {});
-    ambience = null;
-    updateSoundControl(false);
-    notice.textContent = "Ambient audio is unavailable in this browser.";
-  } finally {
-    sound.disabled = false;
+    await ambience.play();
+  } catch (error) {
+    if (error.name !== "AbortError") soundFailed();
   }
 });
 
